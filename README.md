@@ -164,8 +164,7 @@ Foto dari Google dipakai untuk melihat perilaku model di luar data uji. Label as
 
 ## 🚀 Tautan Demo Langsung
 
-**Aplikasi web (Streamlit Community Cloud):** `(https://cassavacare-ai-af5fudtwqbwauc8vzvwgyq.streamlit.app/)`
-
+**Aplikasi web (Streamlit Community Cloud):** [Buka CassavaCare AI](https://cassavacare-ai-af5fudtwqbwauc8vzvwgyq.streamlit.app/)
 Fitur aplikasi:
 - **Prediksi:** unggah foto daun singkong atau pilih gambar contoh, pilih model (MobileNetV2 atau CNN), lalu lihat hasil, tingkat keyakinan, dan grafik probabilitas tiap kelas. Muncul peringatan kalau keyakinan di bawah 60%.
 - **Perbandingan Model:** tabel metrik, grafik, dan confusion matrix kedua model.
