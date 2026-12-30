@@ -1,3 +1,3 @@
 Model,Accuracy,Macro Precision,Macro Recall,Macro F1,Inference (ms/image),Model Size (MB),Training Time (min)
-CNN,0.4935,0.3331,0.3487,0.3193,7.61,6.6423,8.452
-MobileNetV2,0.6224,0.4978,0.5708,0.5115,5.6479,20.9335,13.6603
+CNN,0.673,0.5458,0.5955,0.5562,7.616,6.6423,30.5772
+MobileNetV2,0.6247,0.5009,0.5708,0.5178,4.2244,20.9335,12.0339
