@@ -14,7 +14,7 @@ MODELS = BASE / "models"
 RESULTS = BASE / "results"
 CONTOH = BASE / "assets" / "contoh"
 
-FILE_MODEL = {"MobileNetV2": "mobilenetv2_model.keras", "CNN": "cnn_model.keras"}
+FILE_MODEL = {"CNN": "cnn_model.keras", "MobileNetV2": "mobilenetv2_model.keras"}
 PENYAKIT = {
     "CBB": "Cassava Bacterial Blight (hawar bakteri)",
     "CBSD": "Cassava Brown Streak Disease (garis cokelat)",
