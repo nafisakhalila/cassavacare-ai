@@ -14,7 +14,7 @@ MODELS = BASE / "models"
 RESULTS = BASE / "results"
 CONTOH = BASE / "assets" / "contoh"
 
-FILE_MODEL = {"CNN": "cnn_model.keras", "MobileNetV2": "mobilenetv2_model.keras"}
+FILE_MODEL = {"MobileNetV2": "mobilenetv2_model.keras", "CNN": "cnn_model.keras"}
 PENYAKIT = {
     "CBB": "Cassava Bacterial Blight (hawar bakteri)",
     "CBSD": "Cassava Brown Streak Disease (garis cokelat)",
@@ -86,8 +86,24 @@ with tab2:
     c1, c2 = st.columns(2)
     c1.image(str(RESULTS / "confusion_matrix_CNN.png"), caption="Confusion matrix CNN")
     c2.image(str(RESULTS / "confusion_matrix_MobileNetV2.png"), caption="Confusion matrix MobileNetV2")
+    st.subheader("Kurva akurasi dan loss")
+    for nama, berkas in [("CNN", "cnn_accuracy_loss.png"),
+                         ("MobileNetV2", "mobilenetv2_accuracy_loss.png")]:
+        file_kurva = RESULTS / berkas
+        if file_kurva.exists():
+            st.markdown(f"**{nama}**")
+            st.image(str(file_kurva))
+
+    st.subheader("Laporan klasifikasi per kelas")
+    for nama in ["CNN", "MobileNetV2"]:
+        file_laporan = RESULTS / f"classification_report_{nama}.csv"
+        if file_laporan.exists():
+            st.markdown(f"**{nama}**")
+            st.dataframe(pd.read_csv(file_laporan, index_col=0).round(4),
+                         use_container_width=True)
 
 with tab3:
+
     st.markdown("""
 **CassavaCare AI** membantu mengenali penyakit pada daun singkong dari sebuah foto.
 
