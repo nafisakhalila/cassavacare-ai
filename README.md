@@ -139,20 +139,28 @@ Angka dihitung dari confusion matrix.
 | CMD | 1.654 | 0,649 | 0,672 | 0,677 | 0,780 |
 | Healthy | 325 | 0,117 | 0,631 | 0,137 | 0,462 |
 
+
+### 💻 Grafik Accuracy dan Loss
+
+<details open>
+<summary><b>CNN</b></summary>
+
+![Accuracy dan Loss CNN](results/cnn_accuracy_loss.png)
+
+</details>
+
+<details open>
+<summary><b>MobileNetV2</b></summary>
+
+![Accuracy dan Loss MobileNetV2](results/mobilenetv2_accuracy_loss.png)
+
+</details>
+
 ### Confusion matrix
 | CNN | MobileNetV2 |
 |---|---|
 | ![CNN](results/confusion_matrix_CNN.png) | ![MobileNetV2](results/confusion_matrix_MobileNetV2.png) |
 
-### 💻 Grafik Accuracy dan Loss
-<details open>
-<summary><b>CNN</b></summary>
-![Accuracy dan Loss CNN](results/cnn_accuracy_loss.png)
-</details>
-<details open>
-<summary><b>MobileNetV2</b></summary>
-![Accuracy dan Loss MobileNetV2](results/mobilenetv2_accuracy_loss.png)
-</details>
 
 ### Analisis
 1. **MobileNetV2 lebih baik di semua metrik kualitas.** Macro F1 naik dari 0,32 menjadi 0,51. Alasannya, MobileNetV2 sudah belajar fitur visual (tepi, tekstur, bentuk) dari ImageNet, sedangkan CNN belajar dari nol pada data yang sedikit dan tidak seimbang.
