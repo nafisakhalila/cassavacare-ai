@@ -144,6 +144,16 @@ Angka dihitung dari confusion matrix.
 |---|---|
 | ![CNN](results/confusion_matrix_CNN.png) | ![MobileNetV2](results/confusion_matrix_MobileNetV2.png) |
 
+### 💻 Grafik Accuracy dan Loss
+<details open>
+<summary><b>CNN</b></summary>
+![Accuracy dan Loss CNN](results/cnn_accuracy_loss.png)
+</details>
+<details open>
+<summary><b>MobileNetV2</b></summary>
+![Accuracy dan Loss MobileNetV2](results/mobilenetv2_accuracy_loss.png)
+</details>
+
 ### Analisis
 1. **MobileNetV2 lebih baik di semua metrik kualitas.** Macro F1 naik dari 0,32 menjadi 0,51. Alasannya, MobileNetV2 sudah belajar fitur visual (tepi, tekstur, bentuk) dari ImageNet, sedangkan CNN belajar dari nol pada data yang sedikit dan tidak seimbang.
 2. **Akurasi bisa menyesatkan pada data tidak seimbang.** Kelas CMD berisi 1.654 dari 2.691 gambar uji (sekitar 61,5%), sehingga model yang menebak "CMD" untuk semua gambar sudah mendapat akurasi sekitar 61,5%. Karena itu macro F1 dan recall per kelas dipakai sebagai ukuran utama.
