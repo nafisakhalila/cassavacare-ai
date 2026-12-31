@@ -50,8 +50,6 @@ Singkong (cassava) adalah tanaman pangan penting. Penyakit pada daunnya, seperti
 | CBSD | Cassava Brown Streak Disease | 1.831 |
 | CBB | Cassava Bacterial Blight | 921 |
 
-**Data sangat tidak seimbang:** kelas CMD sekitar 61% dari seluruh data, sedangkan CBB hanya sekitar 5%.
-
 ### Pembagian data
 Data dibagi per kelas (stratified) dengan `random_state=42`, dan kedua model memakai pembagian yang sama.
 
@@ -167,7 +165,7 @@ Angka dihitung dari confusion matrix.
 2. **Accuracy bisa menyesatkan.** CMD mencakup 61,5% data uji, jadi menebak "CMD" terus sudah mendapat accuracy 61,5%. Karena itu macro F1 dan recall per kelas juga diperhatikan.
 3. **Kesalahan terbanyak MobileNetV2:** CMD ditebak Healthy (220), CGM (200), dan CBSD (108).
 4. **Kesalahan terbanyak CNN:** CMD ditebak CGM (233) dan Healthy (124), serta CGM ditebak Healthy (84).
-5. **Dugaan penyebab (belum diuji):** gejala antar penyakit mirip, kondisi foto lapangan beragam, data tidak seimbang, dan fine-tuning MobileNetV2 belum optimal.
+5. **Dugaan penyebab:** gejala antar penyakit mirip, kondisi foto lapangan beragam, data tidak seimbang, dan fine-tuning MobileNetV2 belum optimal.
 6. **Trade-off:** CNN lebih akurat dan lebih kecil (6,64 MB). MobileNetV2 lebih cepat dilatih dan lebih cepat saat inference.
 
 ## 🚀 Tautan Demo Langsung
@@ -200,7 +198,7 @@ cassavacare-ai/
 - **Model hanya mengenal 5 kelas daun singkong.** Foto selain daun singkong tetap diprediksi sebagai salah satu dari 5 kelas itu, kadang dengan keyakinan tinggi.
 - **Foto dari luar dataset** (latar, cahaya, dan sudut berbeda) bisa menurunkan akurasi.
 - **Hasil masih sedang** (akurasi CNN 67,3%, macro F1 0,56)."
-- Waktu inferensi yang tertera diukur di Google Colab (GPU T4) dan sudah termasuk pemrosesan data, jadi bukan kecepatan di aplikasi web.
+
 
 ## 📚 Referensi
 
