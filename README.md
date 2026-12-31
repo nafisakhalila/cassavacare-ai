@@ -18,7 +18,7 @@ Aplikasi web untuk mengenali penyakit pada daun singkong dari sebuah foto. Proye
 2. [Dataset](#-dataset)
 3. [Langkah-Langkah Instalasi](#-langkah-langkah-instalasi)
 4. [Deskripsi Model](#-deskripsi-model)
-5. [Hasil dan Analisis](#-hasil-dan-analisis)
+5. [Analisis](#-analisis)
 6. [Tautan Demo Langsung](#-tautan-demo-langsung)
 7. [Struktur Proyek](#-struktur-proyek)
 8. [Keterbatasan](#-keterbatasan)
@@ -118,13 +118,13 @@ Kedua model memakai augmentasi, bobot kelas, dan pembagian data yang sama, supay
 
 | Metrik | CNN | MobileNetV2 |
 |---|---|---|
-| Accuracy | 0,4935 | **0,6224** |
-| Macro Precision | 0,3331 | **0,4978** |
-| Macro Recall | 0,3487 | **0,5708** |
-| Macro F1 | 0,3193 | **0,5115** |
-| Inference (ms/gambar) | 7,61 | **5,65** |
+| Accuracy | **0,6730** | 0,6247 |
+| Macro Precision | **0,5458** | 0,5009 |
+| Macro Recall | **0,5955** | 0,5708 |
+| Macro F1 | **0,5562** | 0,5178 |
+| Inference (ms/gambar) | 7,62 | **4,22** |
 | Ukuran model (MB) | **6,64** | 20,93 |
-| Waktu latih (menit) | **8,45** | 13,66 |
+| Waktu latih (menit) | 30,58 | **12,03** |
 
 ![Perbandingan model](results/model_comparison.png)
 
@@ -133,11 +133,11 @@ Angka dihitung dari confusion matrix.
 
 | Kelas | Jumlah uji | Recall CNN | Recall MobileNetV2 | F1 CNN | F1 MobileNetV2 |
 |---|---|---|---|---|---|
-| CBB | 138 | 0,457 | 0,565 | 0,353 | 0,447 |
-| CBSD | 275 | 0,113 | 0,582 | 0,166 | 0,425 |
-| CGM | 299 | 0,408 | 0,405 | 0,265 | 0,443 |
-| CMD | 1.654 | 0,649 | 0,672 | 0,677 | 0,780 |
-| Healthy | 325 | 0,117 | 0,631 | 0,137 | 0,462 |
+| CBB | 138 | 0,565 | 0,522 | 0,481 | 0,462 |
+| CBSD | 275 | 0,495 | 0,491 | 0,548 | 0,456 |
+| CGM | 299 | 0,589 | 0,475 | 0,442 | 0,421 |
+| CMD | 1.654 | 0,744 | 0,668 | 0,827 | 0,777 |
+| Healthy | 325 | 0,585 | 0,698 | 0,483 | 0,472 |
 
 
 ### 💻 Grafik Accuracy dan Loss
@@ -163,22 +163,12 @@ Angka dihitung dari confusion matrix.
 
 
 ### Analisis
-1. **MobileNetV2 lebih baik di semua metrik kualitas.** Macro F1 naik dari 0,32 menjadi 0,51. Alasannya, MobileNetV2 sudah belajar fitur visual (tepi, tekstur, bentuk) dari ImageNet, sedangkan CNN belajar dari nol pada data yang sedikit dan tidak seimbang.
-2. **Akurasi bisa menyesatkan pada data tidak seimbang.** Kelas CMD berisi 1.654 dari 2.691 gambar uji (sekitar 61,5%), sehingga model yang menebak "CMD" untuk semua gambar sudah mendapat akurasi sekitar 61,5%. Karena itu macro F1 dan recall per kelas dipakai sebagai ukuran utama.
-3. **Percobaan awal CNN.** CNN versi pertama (tanpa Batch Normalization dan augmentasi) mendapat akurasi 60,83% tetapi macro F1 hanya 0,20, karena hampir semua gambar ditebak CMD. Setelah diperbaiki, akurasi turun menjadi 49,35% tetapi macro F1 naik menjadi 0,32, dan model mulai mengenali kelas lain.
-4. **Kesalahan terbanyak MobileNetV2:** 201 gambar CMD ditebak Healthy, 198 ditebak CBSD, dan 107 ditebak CGM. Gambar CGM juga sering ditebak Healthy (75) dan CMD (53).
-5. **CNN hampir selalu condong ke CMD.** Contohnya 399 gambar CMD ditebak CGM, dan 151 gambar CBSD ditebak CMD. Recall CBSD CNN hanya 11,3% dan Healthy 11,7%.
-6. **Dugaan penyebab (belum diuji):** gejala beberapa penyakit singkong mirip secara visual, foto diambil di lapangan dengan latar dan cahaya yang beragam, dan datanya sangat tidak seimbang.
-7. **Trade-off:** CNN lebih kecil (6,64 MB) dan lebih cepat dilatih, tetapi kualitasnya jauh di bawah MobileNetV2. Karena itu MobileNetV2 dipilih sebagai model utama aplikasi.
-
-### Uji dengan foto dari internet
-Foto dari Google dipakai untuk melihat perilaku model di luar data uji. Label asli foto belum dapat diverifikasi, jadi hasil ini hanya demonstrasi.
-
-| Foto | Label sebenarnya | MobileNetV2 | CNN |
-|---|---|---|---|
-| Gambar contoh dari data uji | CMD | CMD (80,8%) | (isi jika sudah dicoba) |
-| Foto daun hijau tanpa bercak | Belum terverifikasi (tampak sehat) | Healthy (67,7%) | CBSD (37,7%) |
-| Foto daun berbercak cokelat dan kuning | Belum terverifikasi | CBSD (64,4%) | CMD (65,6%) |
+1. **CNN lebih baik di accuracy dan macro F1.** Accuracy 67,3% vs 62,5%, macro F1 0,556 vs 0,518.
+2. **Accuracy bisa menyesatkan.** CMD mencakup 61,5% data uji, jadi menebak "CMD" terus sudah mendapat accuracy 61,5%. Karena itu macro F1 dan recall per kelas juga diperhatikan.
+3. **Kesalahan terbanyak MobileNetV2:** CMD ditebak Healthy (220), CGM (200), dan CBSD (108).
+4. **Kesalahan terbanyak CNN:** CMD ditebak CGM (233) dan Healthy (124), serta CGM ditebak Healthy (84).
+5. **Dugaan penyebab (belum diuji):** gejala antar penyakit mirip, kondisi foto lapangan beragam, data tidak seimbang, dan fine-tuning MobileNetV2 belum optimal.
+6. **Trade-off:** CNN lebih akurat dan lebih kecil (6,64 MB). MobileNetV2 lebih cepat dilatih dan lebih cepat saat inference.
 
 ## 🚀 Tautan Demo Langsung
 
@@ -209,7 +199,7 @@ cassavacare-ai/
 - **Data tidak seimbang.** Kelas CMD sekitar 61% dan CBB hanya sekitar 5%, sehingga kelas kecil lebih sulit dikenali.
 - **Model hanya mengenal 5 kelas daun singkong.** Foto selain daun singkong tetap diprediksi sebagai salah satu dari 5 kelas itu, kadang dengan keyakinan tinggi.
 - **Foto dari luar dataset** (latar, cahaya, dan sudut berbeda) bisa menurunkan akurasi.
-- **Hasil absolut masih sedang** (akurasi MobileNetV2 62,24%, macro F1 0,51). Aplikasi ini prototipe untuk pembelajaran, bukan pengganti ahli pertanian.
+- **Hasil masih sedang** (akurasi CNN 67,3%, macro F1 0,56)."
 - Waktu inferensi yang tertera diukur di Google Colab (GPU T4) dan sudah termasuk pemrosesan data, jadi bukan kecepatan di aplikasi web.
 
 ## 📚 Referensi
